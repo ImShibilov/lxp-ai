@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<!-- ============================================================
+     LXP AI — образовательная AI-платформа (Proof of Concept)
+     Дизайн: строгий, в духе Discord, одна цветовая гамма — фиолетовая.
+     Структура: HEADER (верхняя панель), SIDEBAR (библиотека),
+     CHAT (топик, лента сообщений, поле ввода).
+     Стили: style.css, логика: script.js
+     ============================================================ -->
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LXP AI — Educational AI Module</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+  <!-- ICONS: SVG-иконки, подключаются через <use href="#i-..."> -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5M9 7h6"/></symbol>
+    <symbol id="i-note" viewBox="0 0 24 24"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8zM14 3v5h5M9 13h6M9 17h6"/></symbol>
+    <symbol id="i-test" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12l3 3 5-6"/></symbol>
+    <symbol id="i-slides" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+  </svg>
+
+  <!-- HEADER: верхняя панель -->
+  <header class="header">
+    <!-- Кнопка библиотеки: только иконка, при наведении — подсказка -->
+    <button class="lib-toggle" id="libToggle" aria-label="Библиотека" aria-expanded="false" aria-controls="sidebar" data-tip="Библиотека · Ctrl+B">
+      <svg class="ico"><use href="#i-book"/></svg>
+    </button>
+    <span class="header__sep"></span>
+    <!-- Логотип-аватар: фиолетовый градиент и надпись AI -->
+    <div class="logo" id="logo" aria-hidden="true"><span>AI</span></div>
+    <div class="brand">
+      <h1>LXP AI</h1>
+      <p>Educational AI Module</p>
+    </div>
+  </header>
+
+  <!-- SCRIM: лёгкое затемнение под библиотекой -->
+  <div class="scrim" id="scrim"></div>
+
+  <!-- SIDEBAR: библиотека (список категорий в стиле каналов Discord) -->
+  <aside class="sidebar" id="sidebar" aria-label="Библиотека" aria-hidden="true">
+    <div class="sidebar__scroll">
+
+      <!-- Категория 1: Библиотека материалов -->
+      <section class="cat open">
+        <button class="cat__head" aria-expanded="true">
+          <svg class="ico chev"><use href="#i-chev"/></svg>
+          <span>Библиотека материалов</span>
+        </button>
+        <div class="cat__body"><div class="cat__inner">
+          <button class="item stagger" data-topic="Учебники"><svg class="ico"><use href="#i-book"/></svg>Учебники</button>
+          <button class="item stagger" data-topic="Конспекты"><svg class="ico"><use href="#i-note"/></svg>Конспекты</button>
+          <button class="item stagger" data-topic="Тесты"><svg class="ico"><use href="#i-test"/></svg>Тесты</button>
+          <button class="item stagger" data-topic="Презентации"><svg class="ico"><use href="#i-slides"/></svg>Презентации</button>
+        </div></div>
+      </section>
+
+
+      <!-- Категория 2: Настройки (аккаунт, тема, анимации) -->
+      <section class="cat open">
+        <button class="cat__head" aria-expanded="true">
+          <svg class="ico chev"><use href="#i-chev"/></svg>
+          <span>Настройки</span>
+        </button>
+        <div class="cat__body"><div class="cat__inner">
+          <!-- Аккаунт (перенесён сюда из отдельной категории) -->
+          <div class="user stagger">
+            <div class="avatar">Г</div>
+            <div><strong>Гость</strong><span>Вход не выполнен</span></div>
+          </div>
+          <div class="seg stagger" role="group" aria-label="Тема оформления">
+            <span class="seg__thumb"></span>
+            <button class="seg__btn" data-theme-set="light"><svg class="ico"><use href="#i-sun"/></svg>Светлая</button>
+            <button class="seg__btn" data-theme-set="dark"><svg class="ico"><use href="#i-moon"/></svg>Тёмная</button>
+          </div>
+          <label class="switch stagger">
+            <span>Анимации интерфейса</span>
+            <input type="checkbox" id="motionSwitch" checked>
+            <i></i>
+          </label>
+        </div></div>
+      </section>
+
+      <!-- Категория 3: О разработчике -->
+      <section class="cat">
+        <button class="cat__head" aria-expanded="false">
+          <svg class="ico chev"><use href="#i-chev"/></svg>
+          <span>О разработчике</span>
+        </button>
+        <div class="cat__body"><div class="cat__inner">
+          <div class="about stagger">
+            <h3>О проекте LXP AI</h3>
+            <p>LXP AI — тестовый AI-модуль для образовательной платформы iThub. Проект предназначен для интеграции искусственного интеллекта в учебный процесс, помощи с учебными материалами и персонализации обучения.</p>
+            <div class="dev">
+              <div class="avatar avatar--accent">АЦ</div>
+              <div><span>Разработчик</span><strong>Цуров Али Баширович</strong></div>
+              <em class="badge">PoC</em>
+            </div>
+            <p class="note">Тип проекта: Proof of Concept (тестовый прототип).</p>
+            <p class="note">Проект создан в учебных целях и не является официальным продуктом компании iThub.</p>
+          </div>
+        </div></div>
+      </section>
+    </div>
+  </aside>
+
+  <!-- CHAT: основная область -->
+  <main class="chat">
+    <!-- Топик канала -->
+    <div class="topic">
+      <span class="hash">#</span>
+      <strong>Диалог с LXP AI</strong>
+      <span class="topic__sep"></span>
+      <span class="topic__text">Задайте вопрос по учебным материалам</span>
+    </div>
+
+    <!-- Лента сообщений -->
+    <div class="log" id="chatLog" aria-live="polite">
+      <div class="empty" id="empty">
+        <div class="logo logo--lg"><span>AI</span></div>
+        <h2>Чем могу вам сегодня помочь?</h2>
+      </div>
+    </div>
+
+    <!-- Поле ввода и индикатор «печатает…» -->
+    <div class="composer">
+      <div class="typing-bar" id="typingBar">
+        <span class="dots"><i></i><i></i><i></i></span>
+        <span>LXP AI печатает…</span>
+      </div>
+      <div class="composer__box">
+        <textarea id="input" rows="1" placeholder="Написать в LXP AI" aria-label="Сообщение"></textarea>
+        <button class="send" id="sendBtn" aria-label="Отправить" tabindex="-1">
+          <svg class="ico"><use href="#i-send"/></svg>
+        </button>
+      </div>
+      <p class="composer__hint">ИИ создан исключительно для справки и может ошибаться. Проверяйте важную информацию.</p>
+    </div>
+  </main>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>

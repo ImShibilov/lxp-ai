@@ -1,0 +1,67 @@
+﻿# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Secrets and browser state
+.env
+.env.*
+!.env.example
+browser_data/
+playwright/.auth/
+*.pem
+*.key
+
+# Local downloaded and collected LXP data
+downloads/
+downloads_site/
+downloads_test/
+archive_extracted/
+sync_data/
+versions/
+topic_texts/
+audit_reports/
+
+# Generated datasets, indexes and reports
+rag_index.json
+knowledge_index_report.json
+all_topics.json
+disciplines.json
+topics.json
+topics_report.json
+combined_learning_materials.json
+learning_dataset.json
+extracted_materials.json
+extracted_site_materials.json
+site_download_progress*.json
+site_file_inventory.json
+download_report.json
+download_candidates_analysis.json
+download_button_dom_report.json
+topic_structure_full_report.json
+topic_structure_report.json
+projects_structure_report.json
+files_report.json
+PATH_NAME_NORMALIZATION.json
+*.log
+
+# Temporary files
+*.tmp
+*.part
+*.crdownload
+*.bak
+.DS_Store
+Thumbs.db
+
+audit_structure.txt
+
+download_button_details.txt
+
+download_button_diagnostic.png
+
+# Local login test
+login_test.py
